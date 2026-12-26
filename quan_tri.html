@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6d28d9">
+<title>Quản trị</title>
+<style>
+:root{--bg:#f4f2fa;--card:#fff;--fg:#1d1730;--mute:#6b6480;--line:#ddd8ec;--p:#6d28d9;--soft:#ede7fd;--red:#c02638}
+@media(prefers-color-scheme:dark){:root{--bg:#121019;--card:#1d1a28;--fg:#efecf8;--mute:#a39dbb;--line:#353046;--soft:#2e2550}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+header{position:sticky;top:0;z-index:2;background:var(--p);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 20px 14px;font-size:20px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+#ra{font-size:14px;cursor:pointer}
+#dang_nhap{padding-top:18vh}
+main{max-width:480px;margin:0 auto;padding:16px 16px calc(100px + env(safe-area-inset-bottom))}
+.card{background:var(--card);border-radius:18px;padding:4px 16px 16px;margin-bottom:14px;box-shadow:0 1px 4px #0001}
+h2{font-size:13px;color:var(--p);margin:14px 0 0;text-transform:uppercase;letter-spacing:.05em}
+@media(prefers-color-scheme:dark){h2,nav button.on{color:#c4b5fd!important}}
+label{display:block;margin-top:12px;font-size:14px;color:var(--mute)}
+input:not([type=checkbox],[type=radio]),textarea{width:100%;margin-top:4px;padding:13px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--fg);font:16px system-ui,sans-serif}
+input:focus,textarea:focus{outline:2px solid var(--p);border-color:transparent}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--fg)}
+.sw input{appearance:none;flex:none;width:46px;height:28px;border-radius:99px;background:var(--line);position:relative;margin:0}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked{background:var(--p)}.sw input:checked::after{left:21px}
+button{width:100%;padding:14px;margin-top:4px;margin-bottom:10px;border:0;border-radius:14px;background:var(--p);color:#fff;font:700 16px system-ui,sans-serif}
+button.red{background:transparent;border:1.5px solid var(--red);color:var(--red)}
+button:disabled{opacity:.5}
+[hidden]{display:none!important}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;margin:0;padding:10px;background:none;color:var(--mute);font-size:13px;border-radius:0}
+nav span{display:block;width:60px;margin:0 auto 2px;border-radius:99px;font-size:20px}
+nav button.on{color:var(--p)}nav button.on span{background:var(--soft)}
+#kq{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:448px;margin:auto;padding:13px 16px;border-radius:12px;background:#2b2640;color:#fff;box-shadow:0 4px 14px #0004}
+#kq:empty{display:none}
+dialog{border:0;border-radius:18px;background:var(--card);color:var(--fg);max-width:320px;padding:20px}
+dialog::backdrop{background:#0008}
+
+body{background-image:radial-gradient(600px 300px at 50% -80px,#7c3aed33,transparent);background-repeat:no-repeat}
+header{background:linear-gradient(120deg,#5b21b6,#8b5cf6);border-radius:0 0 22px 22px;box-shadow:0 6px 20px #5b21b640}
+#ra{background:#fff3;padding:6px 14px;border-radius:99px}
+.card{border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 24px #2e106512;animation:len .3s ease}
+@keyframes len{from{opacity:0;transform:translateY(8px)}}
+input:not([type=checkbox],[type=radio]),textarea{background:var(--bg)}
+input[type=file]{border-style:dashed!important;font-size:14px!important}
+::file-selector-button{border:0;border-radius:8px;padding:7px 12px;margin-right:10px;background:var(--soft);color:var(--fg)}
+button:not(nav button){background:linear-gradient(120deg,#5b21b6,#8b5cf6);box-shadow:0 6px 16px #6d28d940;transition:transform .1s}
+button.red:not(nav button){background:transparent;box-shadow:none}
+button:active{transform:scale(.97)}
+nav span{display:flex;justify-content:center;padding:3px 0}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.logo{width:76px;height:76px;margin:0 auto 10px;border-radius:24px;background:linear-gradient(135deg,#5b21b6,#a78bfa);display:grid;place-items:center;font-size:36px;box-shadow:0 10px 26px #6d28d955}
+h1{text-align:center;font-size:24px;margin:0 0 20px}
+#dang_nhap{padding-top:10vh}
+.hien{display:flex;gap:8px;align-items:center;justify-content:flex-start;font-size:14px}
+.hien input{margin:0;width:18px;height:18px;accent-color:var(--p)}
+.dem{float:right;font-size:12px}
+#xem{margin-top:12px;padding:14px;border-radius:16px;background:var(--soft);overflow-wrap:anywhere}
+#xem img{width:100%;max-height:180px;object-fit:cover;border-radius:12px;margin-bottom:8px}
+#xem b{display:block}#xem p{margin:4px 0 0;white-space:pre-wrap;font-size:14px}
+#kq.ok{background:#15803d}#kq.loi{background:#b91c1c}
+.tt{margin:10px 0 0;font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+.tt:empty{display:none}
+.tt::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:#9ca3af}
+.tt.ok::before{background:#16a34a}.tt.loi::before{background:#dc2626}.tt.cham::before{background:#d97706}
+#tong{margin:14px 0 0;color:var(--fg);font-weight:600}
+nav button{position:relative}
+nav button.canh::after{content:"";position:absolute;top:8px;left:calc(50% + 18px);width:10px;height:10px;border-radius:50%;background:#dc2626}
+.card:has(input[name=md]:checked){border:2px solid var(--p)}
+.card:has(input[name=md]:checked) h2::after{content:"Mặc định";float:right;background:var(--soft);padding:2px 10px;border-radius:99px;font-size:11px;text-transform:none;letter-spacing:0}
+#chat{display:flex;flex-direction:column;gap:8px;max-height:320px;overflow-y:auto;margin:12px 0;padding:2px}
+#chat:empty::before{content:"Nhập một tin nhắn để xem AI trả lời thế nào.";color:var(--mute);font-size:14px}
+.bb{max-width:85%;padding:10px 14px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.bb.toi{align-self:flex-end;background:var(--p);color:#fff;border-bottom-right-radius:5px}
+.bb.may{align-self:flex-start;background:var(--soft);border-bottom-left-radius:5px}
+.bb.may small{display:block;margin-top:4px;font-size:11px;color:var(--mute)}
+.bb.hong{border:1px solid var(--red);color:var(--red)}
+.cho{display:inline-flex;gap:4px;padding:6px 0}
+.cho i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:nhay 1s infinite}
+.cho i:nth-child(2){animation-delay:.15s}.cho i:nth-child(3){animation-delay:.3s}
+@keyframes nhay{50%{opacity:.25;transform:translateY(-3px)}}
+#f_thu{display:flex;gap:8px;align-items:center}
+#f_thu input{margin:0;border-radius:99px;min-width:0}
+#f_thu button#gui_thu{width:auto;flex:none;margin:0;padding:13px 18px;border-radius:99px}
+@media(prefers-reduced-motion:reduce){.cho i{animation:none}}
+</style></head><body>
+<main id="dang_nhap">
+<div class="logo">🛡️</div>
+<h1>Trang quản trị</h1>
+<form id="f_dn">
+<div class="card"><h2>Đăng nhập quản trị</h2>
+<label>Email<input id="email" type="email" autocomplete="username"></label>
+<label>Mật khẩu<input id="pass" type="password" autocomplete="current-password"></label>
+<label class="hien"><input id="hien" type="checkbox">Hiện mật khẩu</label>
+</div>
+
+<button id="vao">Đăng nhập</button>
+</form>
+</main>
+
+<div id="app" hidden>
+<header><span id="ten">Gửi thông báo</span><a id="ra" role="button">Đăng xuất</a></header>
+<main>
+<section id="tab_tb">
+<div class="card"><h2>Ứng dụng</h2>
+<label class="sw">Cho phép người dùng sử dụng app<input id="app_bat" type="checkbox" disabled></label>
+<p class="tt" id="tt_app" role="status">Đang đọc trạng thái…</p>
+</div>
+<div class="card"><h2>Nội dung</h2>
+<label>Tiêu đề<input id="tieu_de"></label>
+<label>Nội dung <span class="dem" id="dem">0 ký tự</span><textarea id="noi_dung" rows="4"></textarea></label>
+<label>Ảnh (không bắt buộc)<input id="anh" type="file" accept="image/*"></label>
+<label>Link tải bản mới (https://)<input id="lien_ket" type="url"></label>
+</div>
+<div class="card"><h2>Xem trước</h2>
+<div id="xem"><img id="x_anh" alt="" hidden><b id="x_td"></b><p id="x_nd"></p></div>
+</div>
+<div class="card"><h2>Tùy chọn hiển thị</h2>
+<label class="sw">Phủ toàn màn hình<input id="toan" type="checkbox" checked></label>
+<label class="sw">Bắt buộc, người dùng không đóng được<input id="buoc" type="checkbox"></label>
+<label>Chỉ hiện cho bản có số thấp hơn (trống = tất cả)<input id="ver" type="number" min="1" placeholder="Ví dụ: 93"></label>
+</div>
+<button id="gui">Gửi thông báo</button>
+<button id="go" class="red">Gỡ tất cả thông báo</button>
+</section>
+
+<section id="tab_khoa" hidden>
+<div class="card"><h2>Trạng thái API</h2>
+<p class="tt" id="tong" role="status">Chưa kiểm tra</p></div>
+<button id="kiem">Kiểm tra lại</button>
+<div class="card"><h2>Thử AI trả lời</h2>
+<div id="chat" aria-live="polite"></div>
+<form id="f_thu"><input id="hoi_thu" placeholder="Nhắn thử…" autocomplete="off" aria-label="Tin nhắn thử"><button id="gui_thu">Gửi</button></form>
+</div>
+<div class="card"><h2>Gemini</h2>
+<label>Khóa API<input id="khoa_Gemini" type="password" autocomplete="off" placeholder="AIza..."></label>
+<label class="hien"><input type="radio" name="md" value="Gemini">Dùng làm AI mặc định</label>
+<p class="tt" id="tt_Gemini"></p>
+</div>
+<div class="card"><h2>Groq</h2>
+<label>Khóa API<input id="khoa_Groq" type="password" autocomplete="off" placeholder="gsk_..."></label>
+<label class="hien"><input type="radio" name="md" value="Groq">Dùng làm AI mặc định</label>
+<p class="tt" id="tt_Groq"></p>
+</div>
+<div class="card"><h2>OpenRouter</h2>
+<label>Khóa API<input id="khoa_OpenRouter" type="password" autocomplete="off" placeholder="sk-or-..."></label>
+<label class="hien"><input type="radio" name="md" value="OpenRouter">Dùng làm AI mặc định</label>
+<p class="tt" id="tt_OpenRouter"></p>
+</div>
+<div class="card"><h2>OpenAI</h2>
+<label>Khóa API<input id="khoa_OpenAI" type="password" autocomplete="off" placeholder="sk-..."></label>
+<label class="hien"><input type="radio" name="md" value="OpenAI">Dùng làm AI mặc định</label>
+<p class="tt" id="tt_OpenAI"></p>
+</div>
+<button id="luu">Lưu cài đặt AI</button>
+</section>
+<section id="tab_hu" hidden>
+<div class="card"><h2>Hiệu ứng trong app</h2>
+<label class="sw">❄ Bông tuyết<input type="checkbox" name="hu" value="tuyet"></label>
+<label class="sw">🎆 Pháo hoa năm mới<input type="checkbox" name="hu" value="phao_hoa"></label>
+<label class="sw">🌸 Hoa rơi<input type="checkbox" name="hu" value="hoa"></label>
+<label class="sw">💜 Tim bay<input type="checkbox" name="hu" value="tim"></label>
+<label class="sw">🎊 Giấy màu<input type="checkbox" name="hu" value="confetti"></label>
+</div>
+<button id="luu_hu">Lưu hiệu ứng</button>
+</section>
+</main>
+
+<dialog id="hoi"><form method="dialog">
+<p>Người dùng sẽ không dùng được giao diện app cho đến khi bạn gỡ. Gửi?</p>
+<button value="ok">Gửi</button><button value="huy" class="red">Hủy</button>
+</form></dialog>
+<dialog id="hoi_tat"><form method="dialog">
+<p>Mọi người dùng sẽ không dùng được app cho đến khi bạn bật lại. Tắt?</p>
+<button value="ok">Tắt app</button><button value="huy" class="red">Hủy</button>
+</form></dialog>
+<nav>
+<button class="on" data-tab="tb" data-ten="Gửi thông báo"><span><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg></span>Thông báo</button>
+<button data-tab="khoa" data-ten="AI cho người dùng"><span><svg viewBox="0 0 24 24"><path d="M14 10a5 5 0 1 0-4 4.9L12 17h2v2h2v2h4v-4l-6.3-6.3zM8 8h.01"/></svg></span>AI</button>
+<button data-tab="hu" data-ten="Hiệu ứng"><span>✨</span>Hiệu ứng</button>
+</nav>
+</div>
+
+<p id="kq" role="status"></p>
+<script>
+const M = "https://yxhaxexvrnebxfkajktt.supabase.co", K = "sb_publishable_7N27qRayuNHi2gj0EmKFhw_0diO4xiz";
+const $ = id => document.getElementById(id);
+let hen;
+function say(t) {
+  clearTimeout(hen); $("kq").textContent = t;
+  $("kq").className = /^Đã/.test(t) ? "ok" : t === "Đang xử lý…" ? "" : "loi";
+  if (t && t !== "Đang xử lý…") hen = setTimeout(() => $("kq").textContent = "", 5000);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => {
+    x.classList.toggle("on", x === b); $("tab_" + x.dataset.tab).hidden = x !== b;
+  });
+  $("ten").textContent = b.dataset.ten; scrollTo(0, 0);
+});
+async function login() {
+  const r = await fetch(M + "/auth/v1/token?grant_type=password", {method: "POST",
+    headers: {apikey: K, "Content-Type": "application/json"},
+    body: JSON.stringify({email: $("email").value.trim(), password: $("pass").value})});
+  if (!r.ok) {
+    const l = await r.json().catch(() => ({})), ma = l.error_code || l.error || "";
+    throw new Error(ma === "invalid_credentials" ? "Sai email hoặc mật khẩu, hoặc tài khoản chưa được tạo."
+      : ma === "email_not_confirmed" ? "Email chưa được xác nhận trong Supabase."
+      : "Lỗi đăng nhập " + r.status + ": " + (l.msg || l.error_description || l.message || ma));
+  }
+  return {apikey: K, Authorization: "Bearer " + (await r.json()).access_token};
+}
+async function run(job) {
+  const nut = [$("gui"), $("go"), $("luu"), $("vao"), $("luu_hu")];
+  if (!$("app").hidden && !$("tt_app").textContent.startsWith("Không đọc")) nut.push($("app_bat"));
+  nut.forEach(b => b.disabled = true); say("Đang xử lý…");
+  try { say(await job(await login())); }
+  catch (e) { say(e instanceof TypeError ? "Không kết nối được máy chủ." : e.message); }
+  finally { nut.forEach(b => b.disabled = false); }
+}
+
+// Đăng nhập
+$("f_dn").onsubmit = e => {
+  e.preventDefault();
+  if (!$("email").value.trim() || !$("pass").value) return say("Nhập email và mật khẩu.");
+  run(async () => { $("dang_nhap").hidden = true; $("app").hidden = false; await taiApp(); await taiAI(); await taiHU(); setTimeout(kiemTra); return ""; });
+};
+$("ra").onclick = () => location.reload();
+
+// Xem trước
+$("hien").onchange = () => $("pass").type = $("hien").checked ? "text" : "password";
+function xem() {
+  $("x_td").textContent = $("tieu_de").value || "Tiêu đề thông báo";
+  $("x_nd").textContent = $("noi_dung").value || "Nội dung sẽ hiện ở đây.";
+  $("dem").textContent = $("noi_dung").value.length + " ký tự";
+}
+$("tieu_de").oninput = $("noi_dung").oninput = xem;
+$("anh").onchange = () => {
+  const f = $("anh").files[0];
+  URL.revokeObjectURL($("x_anh").src);
+  $("x_anh").hidden = !f;
+  if (f) $("x_anh").src = URL.createObjectURL(f); else $("x_anh").removeAttribute("src");
+};
+xem();
+
+// Công tắc toàn app. Ô chỉ đổi theo trạng thái máy chủ đã lưu
+let appBat = true;
+function veApp() {
+  $("app_bat").checked = appBat;
+  $("tt_app").className = "tt " + (appBat ? "ok" : "loi");
+  $("tt_app").textContent = appBat ? "App đang mở" : "App đang tắt với mọi người dùng";
+}
+async function taiApp() {
+  const r = await fetch(M + "/rest/v1/hieu_ung?select=app_bat&id=eq.1", {headers: {apikey: K}, cache: "no-store"});
+  const dong = r.ok ? (await r.json())[0] : null;
+  $("app_bat").disabled = !dong;
+  if (!dong) { $("tt_app").className = "tt loi"; $("tt_app").textContent = "Không đọc được. Hãy chạy them_cong_tac_app.sql rồi đăng nhập lại."; return; }
+  appBat = dong.app_bat; veApp();
+}
+const luuApp = bat => run(async h => {
+  const r = await fetch(M + "/rest/v1/hieu_ung?id=eq.1", {method: "PATCH",
+    headers: {...h, "Content-Type": "application/json", Prefer: "return=representation"},
+    body: JSON.stringify({app_bat: bat})});
+  if (!r.ok || !(await r.json()).length) throw new Error("Không lưu được. Kiểm tra tệp SQL và email quản trị.");
+  appBat = bat; veApp();
+  return bat ? "Đã bật app." : "Đã tắt app.";
+});
+$("app_bat").onchange = () => {
+  const bat = $("app_bat").checked;
+  veApp();
+  if (bat) return luuApp(true);
+  $("hoi_tat").returnValue = ""; $("hoi_tat").showModal();
+};
+$("hoi_tat").onclose = () => { if ($("hoi_tat").returnValue === "ok") luuApp(false); };
+
+// Tab thông báo
+$("go").onclick = () => run(async h => {
+  const r = await fetch(M + "/rest/v1/thong_bao?bat=eq.true", {method: "PATCH",
+    headers: {...h, "Content-Type": "application/json"}, body: '{"bat":false}'});
+  if (!r.ok) throw new Error("Không gỡ được. Kiểm tra tệp SQL.");
+  return "Đã gỡ.";
+});
+function gui() {
+  const tieu_de = $("tieu_de").value.trim(), noi_dung = $("noi_dung").value.trim(), lien_ket = $("lien_ket").value.trim();
+  run(async h => {
+    let anh = null;
+    const f = $("anh").files[0];
+    if (f) {
+      const name = Date.now() + "." + (f.name.split(".").pop() || "jpg").replace(/[^a-z0-9]/gi, "");
+      const up = await fetch(M + "/storage/v1/object/thong-bao/" + name, {method: "POST", headers: {...h, "Content-Type": f.type}, body: f});
+      if (!up.ok) throw new Error("Không tải ảnh lên được.");
+      anh = M + "/storage/v1/object/public/thong-bao/" + name;
+    }
+    const r = await fetch(M + "/rest/v1/thong_bao", {method: "POST", headers: {...h, "Content-Type": "application/json"},
+      body: JSON.stringify({tieu_de, noi_dung, anh, lien_ket: lien_ket || null, toan_man_hinh: $("toan").checked,
+        bat_buoc: $("buoc").checked, duoi_phien_ban: +$("ver").value || null})});
+    if (!r.ok) throw new Error("Không gửi được. Kiểm tra email trong tệp SQL.");
+    return "Đã gửi.";
+  });
+}
+$("gui").onclick = () => {
+  const lien_ket = $("lien_ket").value.trim();
+  if (!$("tieu_de").value.trim() || !$("noi_dung").value.trim()) return say("Nhập tiêu đề và nội dung.");
+  if (lien_ket && !lien_ket.startsWith("https://")) return say("Link phải bắt đầu bằng https://");
+  if ($("toan").checked && $("buoc").checked) { $("hoi").returnValue = ""; return $("hoi").showModal(); }
+  gui();
+};
+$("hoi").onclose = () => { if ($("hoi").returnValue === "ok") gui(); };
+
+// Tab hiệu ứng
+const oHU = () => [...document.querySelectorAll("input[name=hu]")];
+async function taiHU() {
+  const r = await fetch(M + "/rest/v1/hieu_ung?select=ds&id=eq.1", {headers: {apikey: K}, cache: "no-store"});
+  $("luu_hu").dataset.loi = r.ok ? "" : "1";
+  if (!r.ok) return;
+  const ds = ((await r.json())[0]?.ds || "").split(",");
+  oHU().forEach(o => o.checked = ds.includes(o.value));
+}
+$("luu_hu").onclick = () => run(async h => {
+  const r = await fetch(M + "/rest/v1/hieu_ung?id=eq.1", {method: "PATCH",
+    headers: {...h, "Content-Type": "application/json", Prefer: "return=representation"},
+    body: JSON.stringify({ds: oHU().filter(o => o.checked).map(o => o.value).join(",")})});
+  if (!r.ok) throw new Error("Không lưu được (lỗi " + r.status + "): " + ((await r.json().catch(() => ({}))).message || ""));
+  if (!(await r.json()).length) throw new Error("Không lưu được: email này chưa có quyền sửa, hoặc thiếu dòng id=1. Hãy chạy sua_hieu_ung.sql.");
+  return "Đã lưu hiệu ứng.";
+});
+
+// Tab AI
+const AI = ["Gemini", "Groq", "OpenRouter", "OpenAI"];
+let daCo = [], khoaLuu = {}, macDinh = "", dangKiem = false;
+// Tên model phải khớp Providers.kt trong app
+const API = {
+  Gemini: ["https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent"],
+  Groq: ["https://api.groq.com/openai/v1/chat/completions", "openai/gpt-oss-120b"],
+  OpenRouter: ["https://openrouter.ai/api/v1/chat/completions", "openai/gpt-oss-20b"],
+  OpenAI: ["https://api.openai.com/v1/chat/completions", "gpt-5.6-luna"]
+};
+function dat(id, loai, chu) { $(id).className = "tt " + loai; $(id).textContent = chu; }
+function goi(n, khoa, text) {
+  const [url, model] = API[n], g = n === "Gemini";
+  return fetch(url, {method: "POST", signal: AbortSignal.timeout(20000),
+    headers: {"Content-Type": "application/json", ...(g ? {"x-goog-api-key": khoa} : {Authorization: "Bearer " + khoa})},
+    body: JSON.stringify(g ? {contents: [{parts: [{text}]}]} : {model, messages: [{role: "user", content: text}]})});
+}
+function bong(loai, chu) {
+  const d = document.createElement("div");
+  d.className = "bb " + loai; d.textContent = chu;
+  $("chat").append(d); $("chat").scrollTop = $("chat").scrollHeight;
+  return d;
+}
+$("f_thu").onsubmit = async e => {
+  e.preventDefault();
+  const text = $("hoi_thu").value.trim(), n = document.querySelector("input[name=md]:checked")?.value;
+  if (!text || $("gui_thu").disabled) return;
+  if (!n) return say("Chọn một AI mặc định.");
+  const khoa = $("khoa_" + n).value.trim() || khoaLuu[n];
+  if (!khoa) return say("Nhập khóa cho " + n + " trước.");
+  $("hoi_thu").value = ""; $("gui_thu").disabled = true;
+  bong("toi", text);
+  const o = bong("may", ""), t0 = Date.now();
+  o.innerHTML = '<span class="cho" aria-label="Đang trả lời"><i></i><i></i><i></i></span>';
+  try {
+    const r = await goi(n, khoa, text), l = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error("Lỗi " + r.status + ": " + (l.error?.message || "").slice(0, 160));
+    const tl = n === "Gemini" ? l.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") : l.choices?.[0]?.message?.content;
+    if (!tl) throw new Error("AI không trả về nội dung.");
+    o.textContent = tl.trim();
+    const s = document.createElement("small");
+    s.textContent = n + " · " + ((Date.now() - t0) / 1000).toFixed(1) + " giây";
+    o.append(s);
+  } catch (err) {
+    o.classList.add("hong");
+    o.textContent = /^(Lỗi|AI)/.test(err.message) ? err.message : "Không kết nối được. Kiểm tra mạng rồi gửi lại.";
+  }
+  $("gui_thu").disabled = false; $("chat").scrollTop = $("chat").scrollHeight;
+};
+async function thu(n) {
+  const khoa = $("khoa_" + n).value.trim() || khoaLuu[n];
+  if (!khoa) { dat("tt_" + n, "", "Chưa có khóa"); return ""; }
+  dat("tt_" + n, "", "Đang kiểm tra…");
+  let loai = "loi", chu;
+  try {
+    const r = await goi(n, khoa, "OK");
+    if (r.ok) { loai = "ok"; chu = "Hoạt động tốt"; }
+    else {
+      const l = await r.json().catch(() => ({})), m = (l.error && l.error.message) || "";
+      if (r.status === 429) { loai = "cham"; chu = "Hết lượt hoặc bị giới hạn (429)"; }
+      else if (r.status === 401 || r.status === 403 || /api key/i.test(m)) chu = "Khóa sai hoặc bị chặn (" + r.status + ")";
+      else if (r.status === 402) chu = "Hết tiền trong tài khoản (402)";
+      else if (r.status === 404) chu = "Không tìm thấy model (404)";
+      else if (r.status >= 500) { loai = "cham"; chu = "Máy chủ AI đang lỗi (" + r.status + ")"; }
+      else chu = "Lỗi " + r.status + ": " + m.slice(0, 120);
+    }
+  } catch (e) { loai = "cham"; chu = "Không kết nối được (mạng, quá thời gian hoặc bị trình duyệt chặn)"; }
+  dat("tt_" + n, loai, chu);
+  return loai;
+}
+async function kiemTra() {
+  if (dangKiem) return;
+  dangKiem = true; $("kiem").disabled = true; dat("tong", "", "Đang kiểm tra…");
+  const kq = await Promise.all(AI.map(thu));
+  const co = kq.filter(x => x).length, tot = kq.filter(x => x === "ok").length;
+  const hong = macDinh && kq[AI.indexOf(macDinh)] !== "ok";
+  const chu = !co ? "Chưa có khóa nào" : tot + "/" + co + " API hoạt động" + (hong ? ". AI mặc định (" + macDinh + ") đang có vấn đề!" : "");
+  dat("tong", !co ? "" : hong || !tot ? "loi" : tot < co ? "cham" : "ok", chu + " · " + new Date().toLocaleTimeString("vi-VN"));
+  document.querySelector("[data-tab=khoa]").classList.toggle("canh", !!hong);
+  if (hong) say("Cảnh báo: AI mặc định " + macDinh + " không hoạt động.");
+  dangKiem = false; $("kiem").disabled = false;
+}
+$("kiem").onclick = kiemTra;
+async function taiAI() {
+  const r = await fetch(M + "/rest/v1/khoa_mac_dinh?select=*", {headers: {apikey: K}});
+  if (!r.ok) return dat("tong", "loi", "Không đọc được khóa từ máy chủ (" + r.status + ")");
+  const rows = await r.json();
+  daCo = rows.filter(x => x.khoa).map(x => x.dich_vu);
+  AI.forEach(n => { if (daCo.includes(n)) $("khoa_" + n).placeholder = "Đã có khóa. Để trống nếu không đổi"; });
+  khoaLuu = Object.fromEntries(rows.map(x => [x.dich_vu, (x.khoa || "").trim()]));
+  const md = rows.find(x => x.mac_dinh), o = md && document.querySelector(`input[name=md][value="${md.dich_vu}"]`);
+  if (o) o.checked = true;
+  macDinh = md ? md.dich_vu : "";
+}
+async function sua(h, loc, body) {
+  const r = await fetch(M + "/rest/v1/khoa_mac_dinh?dich_vu=" + loc, {method: "PATCH",
+    headers: {...h, "Content-Type": "application/json", Prefer: "return=representation"},
+    body: JSON.stringify(body)});
+  if (!r.ok || !(await r.json()).length) throw new Error("Không lưu được. Hãy chạy tệp SQL và kiểm tra email quản trị.");
+}
+$("luu").onclick = () => {
+  const md = document.querySelector("input[name=md]:checked")?.value;
+  if (!md) return say("Chọn một AI mặc định.");
+  if (!daCo.includes(md) && !$("khoa_" + md).value.trim()) return say("Nhập khóa cho " + md + " trước khi chọn làm mặc định.");
+  run(async h => {
+    for (const n of AI) {
+      const khoa = $("khoa_" + n).value.trim();
+      if (khoa) await sua(h, "eq." + n, {khoa});
+    }
+    await sua(h, "eq." + md, {mac_dinh: true});
+    await sua(h, "neq." + md, {mac_dinh: false});
+    AI.forEach(n => $("khoa_" + n).value = "");
+    await taiAI();
+    setTimeout(kiemTra);
+    return "Đã lưu. App nhận cài đặt mới trong khoảng 10 phút.";
+  });
+};
+</script></body></html>
